@@ -160,6 +160,47 @@ html, body {
 
 .end-note { font-size: 14px; color: #d9c9ae; margin: 6px 0 18px; }
 
+/* ---------- Touch controls ---------- */
+/* The button layer is built by src/touchControls.js on touch devices
+   only; on desktop none of this ever reaches the page. */
+
+#touch-controls { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+
+.tc-cluster { position: absolute; }
+.tc-left { left: 14px; bottom: 92px; display: flex; flex-direction: column; gap: 12px; }
+.tc-top { top: 76px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.tc-right {
+  right: 14px; bottom: 92px;
+  display: grid; grid-template-columns: repeat(3, 62px); grid-auto-rows: 62px; gap: 8px;
+}
+.tc-pos-up { grid-column: 2; grid-row: 1; }
+.tc-pos-left { grid-column: 1; grid-row: 2; }
+.tc-pos-down { grid-column: 2; grid-row: 2; }
+.tc-pos-right { grid-column: 3; grid-row: 2; }
+
+.tc-btn {
+  pointer-events: auto;
+  width: 62px; height: 62px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(16, 20, 38, 0.45);
+  border: 1px solid rgba(255, 179, 107, 0.55);
+  color: #ffe9c9; font-family: inherit; font-size: 20px; font-weight: 700; line-height: 1.1;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; cursor: pointer;
+}
+.tc-btn small { font-size: 9px; font-weight: 600; letter-spacing: 1px; color: #ffb36b; }
+.tc-btn.active { background: rgba(255, 148, 64, 0.55); color: #fff7e8; }
+.tc-btn.active small { color: #fff7e8; }
+.tc-small { width: 56px; height: 38px; border-radius: 999px; font-size: 12px; letter-spacing: 1px; }
+
+/* On touch screens the page itself must never scroll or pinch-zoom
+   under the player's thumbs. Desktop is not in this media query. */
+@media (pointer: coarse) {
+  html, body { touch-action: none; overscroll-behavior: none; }
+  #app canvas { touch-action: none; }
+  .hud-keys { white-space: normal; text-align: center; width: 92vw; }
+}
+
 /* ---------- Vignette ---------- */
 
 #vignette {

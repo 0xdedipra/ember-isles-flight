@@ -12,6 +12,7 @@ import { buildRingCourse } from './ringCourse.js';
 import { createInstrumentPanel } from './instrumentPanel.js';
 import { createGame } from './gameState.js';
 import { createInput } from './input.js';
+import { createTouchControls } from './touchControls.js';
 import { createHud } from './hudRenderer.js';
 import { createCameraDirector, CAMERA_MODE } from './cameraDirector.js';
 import { createSound } from './soundSynth.js';
@@ -48,6 +49,7 @@ scene.add(cockpitGroup);
 
 const game = createGame(course);
 const input = createInput();
+const touchUi = createTouchControls(input); // a no-op layer on desktop
 const hud = createHud();
 const director = createCameraDirector(camera);
 const sound = createSound();
@@ -118,7 +120,10 @@ function frame(now) {
   if (!shot) {
     if (input.take('startPressed')) {
       sound.start();
-      if (game.phase === PHASE.TITLE) game.start();
+      if (game.phase === PHASE.TITLE) {
+        game.start();
+        hud.showPhase(PHASE.FLYING); // title card away, HUD up
+      }
       else if (game.phase === PHASE.LANDED || game.phase === PHASE.CRASHED) {
         game.reset();
         hud.showPhase(PHASE.TITLE);
@@ -143,6 +148,7 @@ function frame(now) {
       hud.showPhase(PHASE.LANDED);
     }
     hud.setObjective(game.objective());
+    touchUi.setPhase(game.phase);
   }
 
   // The plane and cockpit ride on the flight state every frame. In a
