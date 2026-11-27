@@ -91,6 +91,22 @@ html, body {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); white-space: nowrap;
 }
 
+/* ---------- Minimap ---------- */
+/* The GTA-style plot: bottom-left, under the readouts, drawn by
+   src/minimap.js. It rides inside #hud and shows only while flying. */
+
+#minimap {
+  position: absolute; left: 18px; bottom: 18px;
+  width: 180px; height: 180px;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+}
+
+/* On phones the plot shrinks and climbs the left edge, clear of the
+   throttle cluster that owns the bottom-left corner there. */
+@media (pointer: coarse) {
+  #minimap { left: 14px; bottom: 244px; width: 128px; height: 128px; }
+}
+
 /* ---------- Title and end screens ---------- */
 
 #title-screen, #end-screen {

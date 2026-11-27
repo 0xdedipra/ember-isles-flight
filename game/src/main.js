@@ -14,6 +14,7 @@ import { createGame } from './gameState.js';
 import { createInput } from './input.js';
 import { createTouchControls } from './touchControls.js';
 import { createHud } from './hudRenderer.js';
+import { createMinimap } from './minimap.js';
 import { createCameraDirector, CAMERA_MODE } from './cameraDirector.js';
 import { createSound } from './soundSynth.js';
 import { shotNumber, stageShot } from './shotDirector.js';
@@ -51,6 +52,7 @@ const game = createGame(course);
 const input = createInput();
 const touchUi = createTouchControls(input); // a no-op layer on desktop
 const hud = createHud();
+const minimap = createMinimap();
 const director = createCameraDirector(camera);
 const sound = createSound();
 
@@ -184,6 +186,7 @@ function frame(now) {
   }
 
   hud.update(f, game);
+  minimap.update(f, game);
   sound.update(f, dt);
   renderer.render(scene, camera);
 

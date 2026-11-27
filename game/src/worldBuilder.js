@@ -19,6 +19,19 @@ const ISLANDS = [
 const VOLCANO = { x: -820, z: -880, r: 300, h: 268 };
 const MAIN_PEAK = { x: 265, z: -170, h: 34, r: 260 };
 const TOWN = { x: 175, z: 215, r: 95, flatY: 11 };
+const LIGHTHOUSE = { x: -450, z: -370 };
+const BRIDGE = { ax: 655, az: 30, bx: 745, bz: 78 };
+
+// The layout as data, for the minimap: it paints the same archipelago the
+// builders below raise, from these very numbers.
+export const MAP_FEATURES = {
+  islands: ISLANDS,
+  volcano: VOLCANO,
+  mainPeak: MAIN_PEAK,
+  town: TOWN,
+  lighthouse: LIGHTHOUSE,
+  bridge: BRIDGE,
+};
 
 function smoothstep(a, b, x) {
   const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -345,8 +358,8 @@ function buildVolcano(scene, world) {
 }
 
 function buildLighthouse(scene) {
-  const x = -450;
-  const z = -370;
+  const x = LIGHTHOUSE.x;
+  const z = LIGHTHOUSE.z;
   const baseY = terrainHeight(x, z);
   const group = new THREE.Group();
   const white = new THREE.MeshStandardMaterial({ color: 0xf3ead8, roughness: 0.7 });
@@ -422,8 +435,8 @@ function buildTown(scene) {
 function buildBridge(scene) {
   // A suspension bridge from the main island's east shore to the islet:
   // two towers, a deck, and catenary cables slung between them.
-  const a = new THREE.Vector3(655, 0, 30);
-  const b = new THREE.Vector3(745, 0, 78);
+  const a = new THREE.Vector3(BRIDGE.ax, 0, BRIDGE.az);
+  const b = new THREE.Vector3(BRIDGE.bx, 0, BRIDGE.bz);
   a.y = terrainHeight(a.x, a.z) + 2;
   b.y = terrainHeight(b.x, b.z) + 2;
   const deckY = Math.max(a.y, b.y) + 9;
