@@ -1,0 +1,168 @@
+/* Alap-Alap over the Ember Isles — page and HUD styling.
+   Sunset palette: deep indigo, ember orange, warm cream. System fonts only,
+   so the page loads nothing over the network. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1b2340;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fdf3e3;
+}
+
+#app { position: fixed; inset: 0; }
+#app canvas { display: block; }
+
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+
+#hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+
+.hud-cluster {
+  position: absolute;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  background: rgba(16, 20, 38, 0.55);
+  border: 1px solid rgba(255, 179, 107, 0.45);
+  border-radius: 10px;
+  backdrop-filter: blur(2px);
+}
+
+.hud-left { left: 18px; }
+.hud-right { right: 18px; min-width: 190px; }
+
+.readout { display: flex; align-items: baseline; gap: 8px; }
+.readout .label {
+  font-size: 11px; letter-spacing: 2px; color: #ffb36b; width: 44px;
+}
+.readout .value {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 26px; font-weight: 700; color: #fff7e8;
+  text-shadow: 0 0 8px rgba(255, 170, 80, 0.55);
+  min-width: 86px; text-align: right;
+}
+.readout .unit { font-size: 11px; color: #d9c9ae; }
+
+.fuel-wrap { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.fuel-wrap .label { font-size: 11px; letter-spacing: 2px; color: #ffb36b; width: 44px; }
+.fuel-track {
+  flex: 1; height: 10px; border-radius: 5px;
+  background: rgba(255, 255, 255, 0.16); overflow: hidden;
+}
+.fuel-fill {
+  height: 100%; width: 100%;
+  background: linear-gradient(90deg, #ff7847, #ffb36b);
+  transition: width 0.3s linear;
+}
+
+.hud-objective {
+  position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+  padding: 8px 22px;
+  font-size: 17px; font-weight: 600; letter-spacing: 1px; white-space: nowrap;
+  color: #ffe9c9; background: rgba(16, 20, 38, 0.55);
+  border: 1px solid rgba(255, 179, 107, 0.45); border-radius: 999px;
+}
+
+.hud-warn {
+  position: absolute; top: 34%; left: 50%; transform: translateX(-50%);
+  font-size: 44px; font-weight: 800; letter-spacing: 10px; color: #ff5340;
+  text-shadow: 0 0 18px rgba(255, 60, 40, 0.8);
+  animation: warnflash 0.5s steps(2) infinite;
+}
+@keyframes warnflash { 50% { opacity: 0.25; } }
+
+.hud-toast {
+  position: absolute; top: 26%; left: 50%; transform: translateX(-50%);
+  font-size: 30px; font-weight: 700; letter-spacing: 2px; color: #ffe1a8;
+  text-shadow: 0 2px 14px rgba(255, 150, 50, 0.75); white-space: nowrap;
+}
+
+.hud-keys {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; letter-spacing: 1px; color: rgba(253, 243, 227, 0.75);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); white-space: nowrap;
+}
+
+/* ---------- Title and end screens ---------- */
+
+#title-screen, #end-screen {
+  position: absolute; inset: 0; z-index: 8;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+
+.title-card, .end-card {
+  text-align: center;
+  padding: 34px 52px;
+  background: rgba(13, 16, 32, 0.62);
+  border: 1px solid rgba(255, 179, 107, 0.55);
+  border-radius: 16px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+
+.title-kicker {
+  font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #ffb36b;
+}
+
+.title-card h1 {
+  margin: 8px 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 74px; letter-spacing: 8px; color: #fff3da;
+  text-shadow: 0 0 26px rgba(255, 150, 60, 0.55), 0 3px 0 rgba(120, 40, 10, 0.6);
+}
+
+.title-sub { font-size: 16px; line-height: 1.55; color: #f3e4c8; margin: 0 0 18px; }
+
+.title-controls {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center;
+  font-size: 13px; color: #d9c9ae; margin-bottom: 20px;
+}
+.title-controls b { color: #ffb36b; }
+
+.title-go {
+  display: inline-block; padding: 10px 26px;
+  font-size: 16px; font-weight: 700; letter-spacing: 2px; color: #2a1608;
+  background: linear-gradient(180deg, #ffc37a, #ff9440);
+  border-radius: 999px;
+  animation: gopulse 1.6s ease-in-out infinite;
+}
+@keyframes gopulse { 50% { transform: scale(1.05); } }
+
+.title-foot {
+  margin-top: 16px; font-size: 12.5px; font-style: italic; letter-spacing: 1px;
+  color: rgba(217, 201, 174, 0.8);
+}
+
+.end-card h2 {
+  margin: 6px 0 2px; font-family: Georgia, serif;
+  font-size: 40px; letter-spacing: 3px; color: #fff3da;
+}
+
+.end-grade {
+  font-family: Georgia, serif; font-size: 84px; line-height: 1; color: #ffb36b;
+  text-shadow: 0 0 30px rgba(255, 150, 60, 0.7);
+}
+
+.end-table { margin: 14px auto 10px; border-collapse: collapse; font-size: 16px; }
+.end-table td { padding: 4px 18px; text-align: left; color: #f3e4c8; }
+.end-table td:last-child {
+  text-align: right; font-family: ui-monospace, Consolas, monospace; color: #fff7e8;
+}
+.end-total td { border-top: 1px solid rgba(255, 179, 107, 0.6); font-weight: 700; font-size: 19px; }
+
+.end-note { font-size: 14px; color: #d9c9ae; margin: 6px 0 18px; }
+
+/* ---------- Vignette ---------- */
+
+#vignette {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(20, 8, 24, 0.42) 100%);
+}

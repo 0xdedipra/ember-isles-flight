@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alap-Alap over the Ember Isles — a golden-hour flight game</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <!-- The 3D canvas is mounted here by src/main.js. -->
+
+  <!-- Flight HUD: shown in chase view while a sortie is running. -->
+  <div id="hud" class="hidden">
+    <div class="hud-cluster hud-left">
+      <div class="readout"><span class="label">ALT</span><span id="hud-alt" class="value">0</span><span class="unit">ft</span></div>
+      <div class="readout"><span class="label">SPD</span><span id="hud-spd" class="value">0</span><span class="unit">kt</span></div>
+      <div class="readout"><span class="label">HDG</span><span id="hud-hdg" class="value">000</span><span class="unit">deg</span></div>
+      <div class="readout"><span class="label">V/S</span><span id="hud-vs" class="value">0</span><span class="unit">fpm</span></div>
+    </div>
+    <div class="hud-cluster hud-right">
+      <div class="readout"><span class="label">SCORE</span><span id="hud-score" class="value">0</span></div>
+      <div class="readout"><span class="label">RINGS</span><span id="hud-rings" class="value">0/10</span></div>
+      <div class="readout"><span class="label">TIME</span><span id="hud-time" class="value">0:00</span></div>
+      <div class="fuel-wrap">
+        <span class="label">FUEL</span>
+        <div class="fuel-track"><div id="hud-fuel" class="fuel-fill"></div></div>
+      </div>
+    </div>
+    <div id="hud-objective" class="hud-objective">Take off and fly the ring course</div>
+    <div id="hud-warn" class="hud-warn hidden">STALL</div>
+    <div id="hud-toast" class="hud-toast hidden"></div>
+    <div class="hud-keys">W/S throttle &middot; arrows pitch &amp; roll &middot; A/D rudder &middot; C camera &middot; R restart</div>
+  </div>
+
+  <!-- Title screen. -->
+  <div id="title-screen">
+    <div class="title-card">
+      <div class="title-kicker">Ember Isles &middot; Golden Hour Circuit</div>
+      <h1>ALAP&ndash;ALAP</h1>
+      <p class="title-sub">A bush-plane sortie over a volcanic archipelago at sunset.<br>
+      Take off, thread ten glowing rings past the lighthouse, the bridge and the smoking volcano,<br>
+      then bring her home to the strip and land on the numbers.</p>
+      <div class="title-controls">
+        <span><b>W / S</b> throttle</span><span><b>&uarr; / &darr;</b> pitch</span><span><b>&larr; / &rarr;</b> roll &amp; turn</span>
+        <span><b>A / D</b> rudder</span><span><b>C</b> cockpit / chase</span><span><b>R</b> restart</span>
+      </div>
+      <div class="title-go">Press ENTER or click to fly</div>
+      <div class="title-foot">Ten rings out, one strip home. Fuel is finite, the light is not.</div>
+    </div>
+  </div>
+
+  <!-- End screen: landing grade or crash report. -->
+  <div id="end-screen" class="hidden">
+    <div class="end-card">
+      <div id="end-kicker" class="title-kicker">Sortie complete</div>
+      <h2 id="end-title">Touchdown</h2>
+      <div id="end-grade" class="end-grade">A</div>
+      <table class="end-table">
+        <tr><td>Rings</td><td id="end-rings">0</td></tr>
+        <tr><td>Ring precision</td><td id="end-precision">0</td></tr>
+        <tr><td>Time bonus</td><td id="end-time">0</td></tr>
+        <tr><td>Fuel remaining</td><td id="end-fuel">0</td></tr>
+        <tr><td>Landing</td><td id="end-landing">0</td></tr>
+        <tr class="end-total"><td>Total</td><td id="end-total">0</td></tr>
+      </table>
+      <p id="end-note" class="end-note"></p>
+      <div class="title-go">Press ENTER to fly again</div>
+    </div>
+  </div>
+
+  <div id="vignette"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
